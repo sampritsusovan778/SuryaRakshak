@@ -1,0 +1,22 @@
+# Data & local artifacts
+data/raw/*.csv
+data/processed/
+exports/
+
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Logs & local env
+*.log
+.env
+.env.*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
