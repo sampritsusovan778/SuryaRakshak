@@ -9,10 +9,10 @@ See: [.planning/PROJECT.md](PROJECT.md) (updated 2026-12-19)
 
 ## Current Position
 
-- **Phase:** 2 of 5 complete (Ready to plan Phase 3)
-- **Plan:** [.planning/phases/02-sensor-guard-anomaly/02-SUMMARY.md](phases/02-sensor-guard-anomaly/02-SUMMARY.md)
-- **Status:** Phase 2 complete & verified (`19/19` cumulative tests passing; Plant 1 `R²=0.9901`, `0` false rain-drop spikes, `92.7%` alarm reduction)
-- **Last Activity:** 2026-12-19 — Completed Phase 2 execution and real-data calibration
+- **Phase:** 3 of 5 (Plan ready for approval)
+- **Plan:** [.planning/phases/03-injector-rul-eval/03-PLAN.md](phases/03-injector-rul-eval/03-PLAN.md)
+- **Status:** Phase 3 planned — awaiting confirmation to execute
+- **Last Activity:** 2026-12-19 — Created Phase 3 plan (Fault Injector, Bootstrap RUL & Zero-Leakage Evaluator)
 
 ## Progress
 
