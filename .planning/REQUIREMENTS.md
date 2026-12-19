@@ -17,15 +17,15 @@ Each requirement maps to the hackathon blueprint IDs (`C1`–`C8`, `U1`–`U7`) 
 
 ### Pillar 2: Gap-Aware Pre-ML Sensor Integrity Guard (`C3`)
 
-- [ ] **REQ-GUARD-01 (`C3`):** Detect flatlines strictly across consecutive 15-minute ticks, night ghost power (`DC > 50 W` when `I == 0`), NaN/communication dropouts, and physics-consistent temperature spikes before any ML model runs.
-- [ ] **REQ-GUARD-02 (`C3`):** Tune temperature spike thresholds so real rain-drop excursions (Plant 1 `-20.57°C`, Plant 2 `-21.72°C`) do not trigger false `SENSOR_FAULT` alarms.
-- [ ] **REQ-GUARD-03 (`C3`):** Emit `SENSOR_FAULT` / `COMM_DROPOUT` flags, impute safe downstream values for anomaly scoring, and freeze RUL decay whenever an inverter's sensors are corrupted.
+- [x] **REQ-GUARD-01 (`C3`):** Detect flatlines strictly across consecutive 15-minute ticks, night ghost power (`DC > 50 W` when `I == 0`), NaN/communication dropouts, and physics-consistent temperature spikes before any ML model runs.
+- [x] **REQ-GUARD-02 (`C3`):** Tune temperature spike thresholds so real rain-drop excursions (Plant 1 `-20.57°C`, Plant 2 `-21.72°C`) do not trigger false `SENSOR_FAULT` alarms.
+- [x] **REQ-GUARD-03 (`C3`):** Emit `SENSOR_FAULT` / `COMM_DROPOUT` flags, impute safe downstream values for anomaly scoring, and freeze RUL decay whenever an inverter's sensors are corrupted.
 
 ### Pillar 3: Context-Aware Hybrid Anomaly & Root-Cause Engine (`C4`, `U4`)
 
-- [ ] **REQ-ANOM-01 (`C4`):** Build an IQR-trimmed `Ridge` expected-DC baseline trained strictly on Days 1–10, paired with a Ross NOCT thermal residual, 22-inverter `peer_ratio`, 4D `IsolationForest` anomaly score, and 3-tick persistence filter.
-- [ ] **REQ-ANOM-02 (`C4`):** Suppress fleet-wide cloud-pass dips (targeting `0` false alarms on injected/observed cloud passes) and compare live against a naive fixed-threshold SCADA alarm counter.
-- [ ] **REQ-ANOM-03 (`U4`):** Use DC vs. AC divergence to attribute root cause between `PV_Strings` (soiling / string fault) and `Inverter_Core` (cooling / IGBT / thermal fault) alongside causal graph highlighting.
+- [x] **REQ-ANOM-01 (`C4`):** Build an IQR-trimmed `Ridge` expected-DC baseline trained strictly on Days 1–10, paired with a Ross NOCT thermal residual, 22-inverter `peer_ratio`, 4D `IsolationForest` anomaly score, and 3-tick persistence filter.
+- [x] **REQ-ANOM-02 (`C4`):** Suppress fleet-wide cloud-pass dips (targeting `0` false alarms on injected/observed cloud passes) and compare live against a naive fixed-threshold SCADA alarm counter.
+- [x] **REQ-ANOM-03 (`U4`):** Use DC vs. AC divergence to attribute root cause between `PV_Strings` (soiling / string fault) and `Inverter_Core` (cooling / IGBT / thermal fault) alongside causal graph highlighting.
 
 ### Pillar 4: Isolated Fault Injector & Uncertainty-Aware RUL Forecasting (`C5`, `C6`)
 
@@ -61,8 +61,8 @@ Each requirement maps to the hackathon blueprint IDs (`C1`–`C8`, `U1`–`U7`) 
 |-------------|--------------|-------|--------|
 | REQ-DATA-01..03 | C1 | Phase 1 | Complete |
 | REQ-TWIN-01..02 | C2, U2, U3 | Phase 1 | Complete |
-| REQ-GUARD-01..03 | C3 | Phase 2 | Pending |
-| REQ-ANOM-01..03 | C4, U4 | Phase 2 | Pending |
+| REQ-GUARD-01..03 | C3 | Phase 2 | Complete |
+| REQ-ANOM-01..03 | C4, U4 | Phase 2 | Complete |
 | REQ-INJ-01..02 | C5 | Phase 3 | Pending |
 | REQ-RUL-01 | C6 | Phase 3 | Pending |
 | REQ-EVAL-01 (core metrics) | U7 | Phase 3 | Pending |

@@ -5,14 +5,14 @@
 See: [.planning/PROJECT.md](PROJECT.md) (updated 2026-12-19)
 
 **Core Value:** Eliminate false alarms from clouds and broken sensors while delivering zero-leakage anomaly detection, causal root-cause diagnosis, uncertainty-aware RUL, and counterfactual maintenance optimization for a 22-inverter solar plant.
-**Current Focus:** Phase 2 — Sensor Guard, Hybrid Anomaly Engine & Naive SCADA Counter (ready to plan).
+**Current Focus:** Phase 3 — Fault Injector, Bootstrap RUL & Zero-Leakage Evaluator (ready to plan).
 
 ## Current Position
 
-- **Phase:** 2 of 5 (Plan ready for approval)
-- **Plan:** [.planning/phases/02-sensor-guard-anomaly/02-PLAN.md](phases/02-sensor-guard-anomaly/02-PLAN.md)
-- **Status:** Phase 2 planned — awaiting confirmation to execute
-- **Last Activity:** 2026-12-19 — Created Phase 2 plan grounded in real rain-drop & outage profiles
+- **Phase:** 2 of 5 complete (Ready to plan Phase 3)
+- **Plan:** [.planning/phases/02-sensor-guard-anomaly/02-SUMMARY.md](phases/02-sensor-guard-anomaly/02-SUMMARY.md)
+- **Status:** Phase 2 complete & verified (`19/19` cumulative tests passing; Plant 1 `R²=0.9901`, `0` false rain-drop spikes, `92.7%` alarm reduction)
+- **Last Activity:** 2026-12-19 — Completed Phase 2 execution and real-data calibration
 
 ## Progress
 
@@ -20,7 +20,7 @@ See: [.planning/PROJECT.md](PROJECT.md) (updated 2026-12-19)
 - [x] Real Kaggle CSVs staged in `data/raw/` (Plant 1 & Plant 2)
 - [x] `.gitignore` and `.planning/` artifacts created
 - [x] Phase 1: Data Loader, Twin State, NetworkX Graph & Replayer (`12/12 tests passing`)
-- [ ] Phase 2: Sensor Guard, Hybrid Anomaly Engine & Naive SCADA Counter
+- [x] Phase 2: Sensor Guard, Hybrid Anomaly Engine & Naive SCADA Counter (`19/19 cumulative tests passing`)
 - [ ] Phase 3: Fault Injector, Bootstrap RUL & Zero-Leakage Evaluator
 - [ ] Phase 4: What-If Optimizer, Crew Scheduler, 4-Agent Pipeline & Exports
 - [ ] Phase 5: 4-Tab Streamlit Control Room, Stage Presets, Verification & Viva Notes
@@ -44,4 +44,4 @@ See: [.planning/PROJECT.md](PROJECT.md) (updated 2026-12-19)
 
 ## Next Action
 
-Run `gsd:plan-phase 2` to plan Phase 2: Sensor Guard, Hybrid Anomaly Engine & Naive SCADA Counter.
+Run `gsd:plan-phase 3` to plan Phase 3: Fault Injector, Bootstrap RUL & Zero-Leakage Evaluator.
