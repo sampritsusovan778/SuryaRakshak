@@ -15,6 +15,10 @@ __pycache__/
 .env
 .env.*
 
+# Frontend dependencies & build
+node_modules/
+frontend/dist/
+
 # OS / IDE
 .DS_Store
 Thumbs.db

@@ -6,3 +6,7 @@ networkx
 streamlit>=1.37
 plotly
 pytest
+fastapi
+uvicorn[standard]
+websockets
+httpx
