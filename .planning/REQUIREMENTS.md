@@ -9,11 +9,11 @@ Each requirement maps to the hackathon blueprint IDs (`C1`–`C8`, `U1`–`U7`) 
 
 ### Pillar 1: Real Dual-Plant Data Ingestion & Component Digital Twin (`C1`, `C2`, `U2`, `U3`)
 
-- [ ] **REQ-DATA-01 (`C1`):** Load real Kaggle CSVs from `data/raw/` for Plant 1 (`4135001`) and Plant 2 (`4136001`); invoke `scripts/generate_sample_data.py` only when `data/raw/` has no CSVs.
-- [ ] **REQ-DATA-02 (`C1`):** Explicitly parse mismatched timestamp formats (`DD-MM-YYYY HH:MM` for Plant 1 generation vs. `YYYY-MM-DD HH:MM:SS` for weather & Plant 2), auto-correct Plant 1's ~10× DC power scaling quirk when `median(DC/AC) > 5`, and clip `conv_eff` to `[0, 1]` (handles the 18 ramp rows > 1.0 in both plants).
-- [ ] **REQ-DATA-03 (`C1`):** Handle missing rows/gaps explicitly (including Plant 2's ~4,000 missing inverter-ticks) on a uniform 15-minute grid without corrupting consecutive-tick delta calculations, and synthesize per-inverter `INVERTER_MODULE_TEMP` from the single plant weather sensor.
-- [ ] **REQ-TWIN-01 (`C2`):** Maintain 4 subsystem states and a `NetworkX` causal dependency graph per inverter (`22` inverters per plant), updated incrementally per replay tick.
-- [ ] **REQ-TWIN-02 (`U2`, `U3`):** Enforce strict chronological replay (Days 1–10 train / Days 11–34 live) with Play/Pause, Step, Fast-Forward (`+6h`, `+1d`, `+5d`), Reset, and Historical Time Machine jumps to real Plant 1 underperformers (`1BY6WEcLGh8j5v7`, `bvBOhCH3iADSZry`).
+- [x] **REQ-DATA-01 (`C1`):** Load real Kaggle CSVs from `data/raw/` for Plant 1 (`4135001`) and Plant 2 (`4136001`); invoke `scripts/generate_sample_data.py` only when `data/raw/` has no CSVs.
+- [x] **REQ-DATA-02 (`C1`):** Explicitly parse mismatched timestamp formats (`DD-MM-YYYY HH:MM` for Plant 1 generation vs. `YYYY-MM-DD HH:MM:SS` for weather & Plant 2), auto-correct Plant 1's ~10× DC power scaling quirk when `median(DC/AC) > 5`, and clip `conv_eff` to `[0, 1]` (handles the 18 ramp rows > 1.0 in both plants).
+- [x] **REQ-DATA-03 (`C1`):** Handle missing rows/gaps explicitly (including Plant 2's ~4,000 missing inverter-ticks) on a uniform 15-minute grid without corrupting consecutive-tick delta calculations, and synthesize per-inverter `INVERTER_MODULE_TEMP` from the single plant weather sensor.
+- [x] **REQ-TWIN-01 (`C2`):** Maintain 4 subsystem states and a `NetworkX` causal dependency graph per inverter (`22` inverters per plant), updated incrementally per replay tick.
+- [x] **REQ-TWIN-02 (`U2`, `U3`):** Enforce strict chronological replay (Days 1–10 train / Days 11–34 live) with Play/Pause, Step, Fast-Forward (`+6h`, `+1d`, `+5d`), Reset, and Historical Time Machine jumps to real Plant 1 underperformers (`1BY6WEcLGh8j5v7`, `bvBOhCH3iADSZry`).
 
 ### Pillar 2: Gap-Aware Pre-ML Sensor Integrity Guard (`C3`)
 
@@ -59,8 +59,8 @@ Each requirement maps to the hackathon blueprint IDs (`C1`–`C8`, `U1`–`U7`) 
 
 | Requirement | Blueprint ID | Phase | Status |
 |-------------|--------------|-------|--------|
-| REQ-DATA-01..03 | C1 | Phase 1 | Pending |
-| REQ-TWIN-01..02 | C2, U2, U3 | Phase 1 | Pending |
+| REQ-DATA-01..03 | C1 | Phase 1 | Complete |
+| REQ-TWIN-01..02 | C2, U2, U3 | Phase 1 | Complete |
 | REQ-GUARD-01..03 | C3 | Phase 2 | Pending |
 | REQ-ANOM-01..03 | C4, U4 | Phase 2 | Pending |
 | REQ-INJ-01..02 | C5 | Phase 3 | Pending |
