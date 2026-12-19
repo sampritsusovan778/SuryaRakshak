@@ -93,7 +93,7 @@ class WhatIfScenarioResult:
                     "Strategy": s.strategy_name,
                     "Final Health": s.final_health,
                     "Crosses H_crit": "YES" if s.crossed_h_crit else "NO",
-                    "Days to H_crit": s.days_to_h_crit if s.days_to_h_crit is not None else ">14",
+                    "Days to H_crit": f"{s.days_to_h_crit:.1f}" if s.days_to_h_crit is not None else ">14",
                     "Energy Lost (kWh)": s.energy_lost_kwh,
                     "Energy Loss (₹)": s.energy_loss_inr,
                     "Service Cost (₹)": s.service_cost_inr,

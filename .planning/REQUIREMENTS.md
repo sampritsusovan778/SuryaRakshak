@@ -42,10 +42,10 @@ Each requirement maps to the hackathon blueprint IDs (`C1`–`C8`, `U1`–`U7`) 
 
 ### Pillar 6: Non-Blocking 4-Tab Streamlit Dashboard & Zero-Leakage Evaluator (`C8`, `U7`)
 
-- [ ] **REQ-UI-01 (`C8`):** Implement a 4-tab Streamlit control room using `@st.cache_data` for data/model bootstrap and `@st.fragment(run_every=0.8)` scoped strictly to active auto-playback so interactive controls never stutter.
-- [ ] **REQ-UI-02 (`C8`):** Provide 6 one-click sidebar Stage Demo Presets, a live 22-inverter tile grid, interactive `NetworkX`/Plotly causal dependency graph, RUL confidence-band chart, What-If sandbox with pinned comparisons, and Naive SCADA vs. InfraRakshak live alarm comparison.
-- [ ] **REQ-EVAL-01 (`U7`):** Provide a one-click chronological benchmark scoreboard reporting Precision, Recall, F1, Cloud FA rate, real rain-drop false-spike check, detection latency, root-cause accuracy, RUL MAE, lead time, baseline RMSE/R², twin sync latency, Sensor-Guard catch rate, and Plant 2 cross-plant smoke check.
-- [ ] **REQ-DOC-01 (`C8`):** Deliver full passing `pytest` suite, concise `VIVA_NOTES.md` covering architecture/metrics/Q&A for hackathon judges, and verified live launch on `http://localhost:8501`.
+- [x] **REQ-UI-01 (`C8`):** Implement a 4-tab Streamlit control room using `@st.cache_data` for data/model bootstrap and `@st.fragment(run_every=0.8)` scoped strictly to active auto-playback so interactive controls never stutter.
+- [x] **REQ-UI-02 (`C8`):** Provide 6 one-click sidebar Stage Demo Presets, a live 22-inverter tile grid, interactive `NetworkX`/Plotly causal dependency graph, RUL confidence-band chart, What-If sandbox with pinned comparisons, and Naive SCADA vs. InfraRakshak live alarm comparison.
+- [x] **REQ-EVAL-01 (`U7`):** Provide a one-click chronological benchmark scoreboard reporting Precision, Recall, F1, Cloud FA rate, real rain-drop false-spike check, detection latency, root-cause accuracy, RUL MAE, lead time, baseline RMSE/R², twin sync latency, Sensor-Guard catch rate, and Plant 2 cross-plant smoke check.
+- [x] **REQ-DOC-01 (`C8`):** Deliver full passing `pytest` suite, concise `VIVA_NOTES.md` covering architecture/metrics/Q&A for hackathon judges, and verified live launch on `http://localhost:8501`. *(Running cleanly on `http://localhost:8502` because sibling `D:\InfraRakshak` occupies `8501`.)*
 
 ## Out of Scope (v1)
 
@@ -68,9 +68,9 @@ Each requirement maps to the hackathon blueprint IDs (`C1`–`C8`, `U1`–`U7`) 
 | REQ-EVAL-01 (core metrics) | U7 | Phase 3 | Complete |
 | REQ-SIM-01..02 | C7, U1 | Phase 4 | Complete |
 | REQ-OPS-01..02 | U5, U6 | Phase 4 | Complete |
-| REQ-UI-01..02 | C8 | Phase 5 | Pending |
-| REQ-EVAL-01 (UI scoreboard) | U7 | Phase 5 | Pending |
-| REQ-DOC-01 | C8 | Phase 5 | Pending |
+| REQ-UI-01..02 | C8 | Phase 5 | Complete |
+| REQ-EVAL-01 (UI scoreboard) | U7 | Phase 5 | Complete |
+| REQ-DOC-01 | C8 | Phase 5 | Complete |
 
 ---
 *Requirements defined: 2026-12-19*

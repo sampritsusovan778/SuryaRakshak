@@ -9,7 +9,7 @@
 - [x] **Phase 2: Sensor Guard, Hybrid Anomaly Engine & Naive SCADA Counter** (`C3`, `C4`, `U4`) — *Complete (`19/19` cumulative tests passing)*
 - [x] **Phase 3: Fault Injector, Bootstrap RUL & Zero-Leakage Evaluator** (`C5`, `C6`, `U7`) — *Complete (`28/28` cumulative tests passing; F1=`1.0`, Cloud FA=`0.0`)*
 - [x] **Phase 4: What-If Optimizer, Crew Scheduler, 4-Agent Pipeline & Exports** (`C7`, `U1`, `U5`, `U6`) — *Complete (`37/37` cumulative tests passing)*
-- [ ] **Phase 5: 4-Tab Streamlit Control Room, Stage Presets, Verification & Viva Notes** (`C8`, `U7`)
+- [x] **Phase 5: 4-Tab Streamlit Control Room, Stage Presets, Verification & Viva Notes** (`C8`, `U7`) — *Complete (`39/39` cumulative tests passing; live on `http://localhost:8502`)*
 
 ---
 
