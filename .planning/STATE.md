@@ -9,10 +9,10 @@ See: [.planning/PROJECT.md](PROJECT.md) (updated 2026-12-19)
 
 ## Current Position
 
-- **Phase:** 3 of 5 complete (Ready to plan Phase 4)
-- **Plan:** [.planning/phases/03-injector-rul-eval/03-SUMMARY.md](phases/03-injector-rul-eval/03-SUMMARY.md)
-- **Status:** Phase 3 complete & verified (`28/28` cumulative tests passing; zero-leakage `F1=1.0`, `Cloud FA=0.0`, `RUL MAE=0.11d`)
-- **Last Activity:** 2026-12-19 — Completed Phase 3 execution and zero-leakage benchmark verification
+- **Phase:** 4 of 5 (Plan ready for approval)
+- **Plan:** [.planning/phases/04-sim-ops-agents/04-PLAN.md](phases/04-sim-ops-agents/04-PLAN.md)
+- **Status:** Phase 4 planned — awaiting confirmation to execute
+- **Last Activity:** 2026-12-19 — Created Phase 4 plan (What-If Optimizer, Crew Scheduler, 4-Agent Pipeline & Exports)
 
 ## Progress
 
