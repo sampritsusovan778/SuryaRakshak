@@ -35,10 +35,10 @@ Each requirement maps to the hackathon blueprint IDs (`C1`–`C8`, `U1`–`U7`) 
 
 ### Pillar 5: What-If Sandbox, Cost Optimizer & Crew Scheduler (`C7`, `U1`, `U5`, `U6`)
 
-- [ ] **REQ-SIM-01 (`C7`):** Deep-clone the live twin state to run 14-day counterfactual simulations with controls for `ambient temp +0..10°C`, `soiling 1–3×`, `cooling 100–50%`, `maintenance delay 0–14d`, and tariff (default `₹4.00/kWh`).
-- [ ] **REQ-SIM-02 (`C7`, `U1`):** Compare **Continue** vs. **Thermal Derating** (80% cap 11:00–15:00) vs. **Immediate Scheduled Service** (`₹2,500` cleaning, `₹8,000` inverter service, `₹45,000` emergency breakdown) and allow pinning up to 3 scenarios side-by-side.
-- [ ] **REQ-OPS-01 (`U5`):** Rank all 22 inverters into a crew maintenance schedule respecting a daily technician bay cap (`1–4` bays/day).
-- [ ] **REQ-OPS-02 (`U6`):** Produce a structured 4-agent reasoning trace (`Diagnostic -> Prognostic -> Simulation -> Maintenance Planner`) with Human-in-the-Loop approval state and CSV / Markdown work-order & report exports.
+- [x] **REQ-SIM-01 (`C7`):** Deep-clone the live twin state to run 14-day counterfactual simulations with controls for `ambient temp +0..10°C`, `soiling 1–3×`, `cooling 100–50%`, `maintenance delay 0–14d`, and tariff (default `₹4.00/kWh`).
+- [x] **REQ-SIM-02 (`C7`, `U1`):** Compare **Continue** vs. **Thermal Derating** (80% cap 11:00–15:00) vs. **Immediate Scheduled Service** (`₹2,500` cleaning, `₹8,000` inverter service, `₹45,000` emergency breakdown) and allow pinning up to 3 scenarios side-by-side.
+- [x] **REQ-OPS-01 (`U5`):** Rank all 22 inverters into a crew maintenance schedule respecting a daily technician bay cap (`1–4` bays/day).
+- [x] **REQ-OPS-02 (`U6`):** Produce a structured 4-agent reasoning trace (`Diagnostic -> Prognostic -> Simulation -> Maintenance Planner`) with Human-in-the-Loop approval state and CSV / Markdown work-order & report exports.
 
 ### Pillar 6: Non-Blocking 4-Tab Streamlit Dashboard & Zero-Leakage Evaluator (`C8`, `U7`)
 
@@ -66,8 +66,8 @@ Each requirement maps to the hackathon blueprint IDs (`C1`–`C8`, `U1`–`U7`) 
 | REQ-INJ-01..02 | C5 | Phase 3 | Complete |
 | REQ-RUL-01 | C6 | Phase 3 | Complete |
 | REQ-EVAL-01 (core metrics) | U7 | Phase 3 | Complete |
-| REQ-SIM-01..02 | C7, U1 | Phase 4 | Pending |
-| REQ-OPS-01..02 | U5, U6 | Phase 4 | Pending |
+| REQ-SIM-01..02 | C7, U1 | Phase 4 | Complete |
+| REQ-OPS-01..02 | U5, U6 | Phase 4 | Complete |
 | REQ-UI-01..02 | C8 | Phase 5 | Pending |
 | REQ-EVAL-01 (UI scoreboard) | U7 | Phase 5 | Pending |
 | REQ-DOC-01 | C8 | Phase 5 | Pending |
