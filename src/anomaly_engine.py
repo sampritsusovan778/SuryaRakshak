@@ -248,9 +248,10 @@ class HybridAnomalyEngine:
         self,
         out: pd.DataFrame,
         expected_dc: np.ndarray,
+        thermal_res: np.ndarray,
         irrad: float,
     ) -> bool:
-        """Detect fleet-wide cloud-pass dips where all healthy peers drop together."""
+        """Detect fleet-wide cloud-pass dips & thermal-inertia lag across healthy peers."""
         cfg = self.config
         if irrad < cfg.daylight_irrad_min:
             self._last_irrad_by_tick = irrad
@@ -266,18 +267,22 @@ class HybridAnomalyEngine:
         dc_ok = out["DC_POWER_CLEAN"].to_numpy(dtype=float)[ok_mask]
         exp_ok = expected_dc[ok_mask]
         peer_ok = out["peer_ratio_dc_clean"].to_numpy(dtype=float)[ok_mask]
+        t_res_ok = thermal_res[ok_mask]
+
+        q25, q75 = np.percentile(peer_ok, [25, 75])
+        peer_iqr = float(q75 - q25)
+        fleet_med_t_res = float(np.median(t_res_ok))
+        # Uniform fleet-wide thermal lag when irradiance drops suddenly under a cloud deck.
+        fleet_thermal_lag = (fleet_med_t_res >= 6.0) and (peer_iqr < cfg.cloud_peer_iqr_max)
 
         valid_exp = exp_ok >= cfg.expected_dc_min_w
         if not np.any(valid_exp):
-            return d_irrad <= cfg.cloud_irrad_drop_thresh
+            return bool((d_irrad <= cfg.cloud_irrad_drop_thresh) or fleet_thermal_lag)
 
         fleet_vs_exp = float(np.median(dc_ok[valid_exp] / np.maximum(exp_ok[valid_exp], 1.0)))
-        q25, q75 = np.percentile(peer_ok, [25, 75])
-        peer_iqr = float(q75 - q25)
-
         uniform_dip = (fleet_vs_exp < cfg.cloud_fleet_ratio_max) and (peer_iqr < cfg.cloud_peer_iqr_max)
         sharp_irrad_drop = (d_irrad <= cfg.cloud_irrad_drop_thresh) and (peer_iqr < cfg.cloud_peer_iqr_max)
-        return bool(uniform_dip or sharp_irrad_drop)
+        return bool(uniform_dip or sharp_irrad_drop or fleet_thermal_lag)
 
     def score_tick(self, clean_tick_df: pd.DataFrame) -> pd.DataFrame:
         """Score one Sensor-Guard-cleaned tick and update 3-tick persistence counters."""
@@ -301,7 +306,10 @@ class HybridAnomalyEngine:
 
         irrad = float(out["IRRADIATION_CLEAN"].iloc[0])
         is_daylight = irrad >= cfg.daylight_irrad_min
-        is_cloud = self._detect_cloud_event(out, expected_dc, irrad)
+        is_cloud = self._detect_cloud_event(out, expected_dc, thermal_res, irrad)
+        inv_temps = out["INVERTER_MODULE_TEMP_CLEAN"].to_numpy(dtype=float)
+        fleet_med_temp = float(np.median(inv_temps)) if len(inv_temps) else 0.0
+        temp_peer_diff = inv_temps - fleet_med_temp
 
         raw_flags: list[bool] = []
         alerts: list[bool] = []
@@ -334,9 +342,11 @@ class HybridAnomalyEngine:
                 severity_scores.append(0.0)
                 continue
 
-            # Explicit physical failure indicators (immune to cloud suppression if localized).
+            # Explicit physical failure indicators (peer-relative thermal check prevents
+            # fleet-wide cloud thermal-inertia false alarms while catching real overheats).
+            t_peer_i = float(temp_peer_diff[idx])
             hard_outage = (exp_dc_i >= cfg.expected_dc_min_w) and (peer_dc < 0.15)
-            thermal_fault = t_res_i >= cfg.thermal_resid_alert_c
+            thermal_fault = (t_res_i >= cfg.thermal_resid_alert_c) and (t_peer_i >= 4.0)
             eff_fault = (dc_c >= 50.0) and (eff_drop_i >= cfg.eff_drop_alert)
             peer_drop = (exp_dc_i >= cfg.expected_dc_min_w) and (peer_dc < cfg.peer_ratio_alert_low)
             dc_drop = (exp_dc_i >= cfg.expected_dc_min_w) and (dc_res_norm_i < cfg.dc_resid_alert_low)

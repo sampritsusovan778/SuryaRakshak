@@ -29,9 +29,9 @@ Each requirement maps to the hackathon blueprint IDs (`C1`–`C8`, `U1`–`U7`) 
 
 ### Pillar 4: Isolated Fault Injector & Uncertainty-Aware RUL Forecasting (`C5`, `C6`)
 
-- [ ] **REQ-INJ-01 (`C5`):** Provide one-click stress-test fault injections (`Cloud Pass`, `Panel Soiling`, `Inverter Overheat`, `Break Temp Sensor`) that output only raw corrupted telemetry while isolating true fault labels/timestamps in `GroundTruthLog`.
-- [ ] **REQ-INJ-02 (`C5`):** Verify zero ground-truth leakage between the injector/`GroundTruthLog` and the detector/twin pipeline via automated `tests/test_no_leakage.py`.
-- [ ] **REQ-RUL-01 (`C6`):** Compute `HealthIndex`, rolling degradation slope, 7-day failure probability, and RUL to `H_crit = 80` with 200-iteration bootstrap 90% confidence intervals (`p5`–`p95`).
+- [x] **REQ-INJ-01 (`C5`):** Provide one-click stress-test fault injections (`Cloud Pass`, `Panel Soiling`, `Inverter Overheat`, `Break Temp Sensor`) that output only raw corrupted telemetry while isolating true fault labels/timestamps in `GroundTruthLog`.
+- [x] **REQ-INJ-02 (`C5`):** Verify zero ground-truth leakage between the injector/`GroundTruthLog` and the detector/twin pipeline via automated `tests/test_no_leakage.py`.
+- [x] **REQ-RUL-01 (`C6`):** Compute `HealthIndex`, rolling degradation slope, 7-day failure probability, and RUL to `H_crit = 80` with 200-iteration bootstrap 90% confidence intervals (`p5`–`p95`).
 
 ### Pillar 5: What-If Sandbox, Cost Optimizer & Crew Scheduler (`C7`, `U1`, `U5`, `U6`)
 
@@ -63,9 +63,9 @@ Each requirement maps to the hackathon blueprint IDs (`C1`–`C8`, `U1`–`U7`) 
 | REQ-TWIN-01..02 | C2, U2, U3 | Phase 1 | Complete |
 | REQ-GUARD-01..03 | C3 | Phase 2 | Complete |
 | REQ-ANOM-01..03 | C4, U4 | Phase 2 | Complete |
-| REQ-INJ-01..02 | C5 | Phase 3 | Pending |
-| REQ-RUL-01 | C6 | Phase 3 | Pending |
-| REQ-EVAL-01 (core metrics) | U7 | Phase 3 | Pending |
+| REQ-INJ-01..02 | C5 | Phase 3 | Complete |
+| REQ-RUL-01 | C6 | Phase 3 | Complete |
+| REQ-EVAL-01 (core metrics) | U7 | Phase 3 | Complete |
 | REQ-SIM-01..02 | C7, U1 | Phase 4 | Pending |
 | REQ-OPS-01..02 | U5, U6 | Phase 4 | Pending |
 | REQ-UI-01..02 | C8 | Phase 5 | Pending |
